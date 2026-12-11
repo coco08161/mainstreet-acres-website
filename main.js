@@ -113,23 +113,32 @@
       });
 
       sending = true; btn.disabled = true; label.textContent = "Sending…";
-      var ctrl = new AbortController();
-      var timer = setTimeout(function () { ctrl.abort(); }, 12000);
+      // FormSubmit can take a minute to answer. After 10 s we thank the visitor
+      // and keep waiting in the background (no resend, so no duplicate emails);
+      // a late failure updates the note so the request isn't silently lost.
+      var slow = false, late = null;
+      var slowTimer = setTimeout(function () {
+        slow = true; showSuccess();
+        if (success) { late = document.createElement("p"); late.className = "form-late"; success.appendChild(late);
+          late.innerHTML = 'It can take a minute to reach us. If you don’t hear back within one business day, please call <a href="tel:+13052222226">305-222-2226</a>.'; }
+      }, 10000);
       fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-        signal: ctrl.signal
+        body: JSON.stringify(payload)
       }).then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json().catch(function () { return {}; });
       }).then(function (json) {
         if (json.success === false || json.success === "false") throw new Error(json.message || "Not sent");
-        showSuccess();
+        clearTimeout(slowTimer);
+        if (!slow) showSuccess(); else if (late) late.textContent = "Received. We’ll be in touch soon.";
       }).catch(function () {
+        clearTimeout(slowTimer);
+        if (slow) { if (late) late.innerHTML = 'We couldn’t confirm this reached us. Please call <a href="tel:+13052222226">305-222-2226</a> so we don’t miss it.'; return; }
         errorEl.innerHTML = "Something went wrong sending this. " + fallback;
         sending = false; btn.disabled = false; label.textContent = "Try again";
-      }).then(function () { clearTimeout(timer); });
+      });
     });
     form.dataset.original = original;
   });

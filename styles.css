@@ -564,3 +564,6 @@ p, .lead { max-width: 68ch; }
 .call-line .kicker { display: flex; margin: 0 0 6px; }
 .call-line a { font: 400 clamp(26px, 3vw, 34px)/1.1 var(--slab); color: var(--saddle); text-decoration: none; }
 .call-line a:hover { color: var(--rust); }
+
+/* Slow FormSubmit reply: note under the thank-you (2026-12-11) */
+.form-late { margin-top: 14px; font-size: 14.5px; line-height: 1.5; opacity: .85; }
