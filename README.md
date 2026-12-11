@@ -28,7 +28,7 @@ Rustic yet sophisticated: warm neutrals, SVG wood grain, Rye (Western sign type)
 Motion: GSAP 3.12.5 + ScrollTrigger with Skiper UI / Componentry-style effects (words intro, text-roll nav, expand-on-hover experiences, velocity marquee, scroll-highlighted text, magnetic buttons, WebGL gradients). Respects "reduce motion"; content shows without JavaScript.
 
 ## Before launch
-- **Photos:** the lifestyle photos in `assets/img/` (western-street, western-town, western-storefront, highland-cow, goats, birthday, string lights, concert, farm-family) are Unsplash placeholders. Swap in real Mainstreet Acres photos with the same file names.
+- **Photos:** the lifestyle photos in `assets/img/` (western-town, western-storefront, highland-cow, goats, birthday, string lights, concert, farm-family) are Unsplash placeholders. Swap in real Mainstreet Acres photos with the same file names.
 - **Hours and admission** aren't on the site yet (Plan Your Visit says to call). Add them when the client sends them.
 - **Waiver:** have the client's attorney confirm the online waiver meets Florida requirements, especially for minors. Emails from FormSubmit are the record, so keep them.
 - Logo, flyers, the New Year's flyer and the N Privado video are the client's own files from mainstreetacres.com and the client.

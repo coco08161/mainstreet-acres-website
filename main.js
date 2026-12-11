@@ -187,13 +187,13 @@
       return s.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "America/New_York" }) + " · " + t;
     };
     function ticketBtn(e) {
-      if (!e.tickets) return '<a class="btn btn-ghost" href="tel:+17863558253">Call for details</a>';
+      if (!e.tickets) return '<a class="btn btn-ghost" href="tel:+13052222226">Call for details</a>';
       return '<a class="btn" href="' + esc(e.tickets) + '" target="_blank" rel="noopener">Get tickets <span class="arrow" aria-hidden="true">→</span></a>';
     }
     function render(cat) {
       var shown = events.filter(function (e) { return cat === "all" || e.category === cat; });
       if (!shown.length) {
-        list.innerHTML = '<div class="empty"><b>Nothing on the calendar here yet</b>New events are added all the time. Follow <a href="https://www.instagram.com/mainstreetacres/" target="_blank" rel="noopener">@mainstreetacres</a> or call <a href="tel:+17863558253">786 355-8253</a>.</div>';
+        list.innerHTML = '<div class="empty"><b>Nothing on the calendar here yet</b>New events are added all the time. Follow <a href="https://www.instagram.com/mainstreetacres/" target="_blank" rel="noopener">@mainstreetacres</a> or call <a href="tel:+13052222226">305-222-2226</a>.</div>';
         return;
       }
       var html = "", month = "";

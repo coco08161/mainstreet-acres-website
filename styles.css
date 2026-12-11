@@ -548,3 +548,6 @@ p, .lead { max-width: 68ch; }
   .pillars { grid-template-columns: 1fr; }
   .pillar, .pillar:nth-child(1) { grid-column: auto; }
 }
+
+/* N Privado: official logo image (white version, from the client's 2026-12 PDF) */
+.np-logo-img { display: block; width: clamp(220px, 26vw, 340px); height: auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.45)); }
