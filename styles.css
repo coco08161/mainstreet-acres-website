@@ -557,3 +557,10 @@ p, .lead { max-width: 68ch; }
   linear-gradient(90deg, rgba(34,23,15,.62) 0%, rgba(34,23,15,.38) 38%, rgba(34,23,15,0) 62%),
   linear-gradient(180deg, rgba(34,23,15,.7) 0%, rgba(34,23,15,.15) 32%, rgba(34,23,15,.35) 58%, rgba(34,23,15,.92) 100%); }
 @media (max-width: 900px) { .hero-home::after { background: linear-gradient(180deg, rgba(34,23,15,.7) 0%, rgba(34,23,15,.35) 30%, rgba(34,23,15,.55) 58%, rgba(34,23,15,.94) 100%); } }
+
+/* Party request (parties.html, 2026-12-11) */
+.linen .form-card { background: var(--cream); }
+.call-line { display: flex; align-items: center; gap: 16px; margin: 28px 0 30px; }
+.call-line .kicker { display: flex; margin: 0 0 6px; }
+.call-line a { font: 400 clamp(26px, 3vw, 34px)/1.1 var(--slab); color: var(--saddle); text-decoration: none; }
+.call-line a:hover { color: var(--rust); }

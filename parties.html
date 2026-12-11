@@ -182,15 +182,51 @@
       </div>
     </section>
 
-    <section class="linen">
-      <div class="wrap split">
-        <div class="photo wide" data-reveal><img data-clip src="assets/img/string-light-dinner.webp" alt="Guests gathered at a long table under outdoor string lights" loading="lazy"></div>
+    <section class="linen" id="request">
+      <div class="wrap split top">
         <div>
           <h2 data-reveal>Let's plan your celebration.</h2>
-          <p class="lead" data-reveal>Call us to check dates and reserve your package. Every guest taking part in activities signs our waiver, which you can share with your guests ahead of time.</p>
+          <p class="lead" data-reveal>Send us your date and package and we'll get back to you to confirm availability. Every guest taking part in activities signs our waiver, which you can share with your guests ahead of time.</p>
+          <div class="call-line" data-reveal>
+            <span class="ic" aria-hidden="true"><svg class="i"><use href="assets/icons.svg#i-phone"/></svg></span>
+            <div><span class="kicker">Prefer to talk?</span><a href="tel:+13052222226">305-222-2226</a></div>
+          </div>
           <div class="hero-actions" data-reveal>
-            <a class="btn" href="tel:+13052222226" data-magnetic>Call 305-222-2226</a>
+            <a class="btn" href="tel:+13052222226" data-magnetic>Call Us</a>
             <a class="btn btn-ghost" href="waiver.html">Guest Waiver</a>
+          </div>
+        </div>
+        <div class="form-card" data-reveal>
+          <form id="party-form" action="https://formsubmit.co/stephanie@cmgproducts.net" method="POST" data-safe-form data-success="party-success" data-fallback='Please call <a href="tel:+13052222226">305-222-2226</a>.' novalidate>
+            <input type="hidden" name="_subject" value="Private party request – Mainstreet Acres website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="Event date">
+            <div class="fields">
+              <div class="field"><label for="pp-name">Full name</label><input id="pp-name" name="Name" type="text" maxlength="100" autocomplete="name" required></div>
+              <div class="field"><label for="pp-date">Event date</label><input id="pp-date" type="date" required></div>
+              <div class="field full">
+                <span class="label" id="pp-pkg">Party package</span>
+                <div class="choice-cards" role="radiogroup" aria-labelledby="pp-pkg">
+                  <label class="choice"><input type="radio" name="Package" value="The Little Rancher ($600)" required><span class="cc"><span class="amt">$600</span><b>Little Rancher</b><span>30 guests</span></span></label>
+                  <label class="choice"><input type="radio" name="Package" value="The Mainstreet Roundup ($1,300)"><span class="cc"><span class="amt">$1,300</span><b>Mainstreet Roundup</b><span>40 guests</span></span></label>
+                  <label class="choice"><input type="radio" name="Package" value="The Ultimate Rodeo ($2,250)"><span class="cc"><span class="amt">$2,250</span><b>Ultimate Rodeo</b><span>50 guests</span></span></label>
+                  <label class="choice"><input type="radio" name="Package" value="The Grand Western Celebration ($3,500)"><span class="cc"><span class="amt">$3,500</span><b>Grand Western</b><span>Up to 80 guests · Theater</span></span></label>
+                </div>
+              </div>
+              <div class="field"><label for="pp-phone">Phone number</label><input id="pp-phone" name="Phone" type="tel" maxlength="30" autocomplete="tel" required></div>
+              <div class="field"><label for="pp-email">Email</label><input id="pp-email" name="email" type="email" maxlength="120" autocomplete="email" required></div>
+            </div>
+            <div class="form-foot">
+              <small class="fine">We'll only use your details to contact you about your party.</small>
+              <button class="btn" type="submit" data-magnetic><span class="label">Send Request</span></button>
+            </div>
+            <p class="form-error" role="alert"></p>
+          </form>
+          <div class="form-success" id="party-success" tabindex="-1" hidden>
+            <p class="big">Thank you.</p>
+            <p>We received your party request and will contact you soon to confirm your date. Need us sooner? Call <a href="tel:+13052222226">305-222-2226</a>.</p>
           </div>
         </div>
       </div>

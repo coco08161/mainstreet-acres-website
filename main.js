@@ -134,6 +134,20 @@
     form.dataset.original = original;
   });
 
+  /* ---------- Party request: no past dates + a readable date in the email ---------- */
+  var party = document.getElementById("party-form");
+  if (party) {
+    var partyDate = document.getElementById("pp-date");
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    partyDate.min = today.toISOString().slice(0, 10);
+    party.beforeSend = function () {
+      var v = partyDate.value;
+      party.querySelector('[name="Event date"]').value = v
+        ? new Date(v + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })
+        : "";
+    };
+  }
+
   /* ---------- Waiver: automatic date + add another child ---------- */
   var waiver = document.getElementById("waiver-form");
   if (waiver) {
